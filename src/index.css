@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Outfit", sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
+@layer base {
+  body {
+    /* Light Mode Defaults */
+    @apply bg-slate-50 text-slate-900 min-h-screen antialiased transition-colors duration-500;
+    background-image: radial-gradient(circle at top right, #e2e8f0 0%, transparent 40%),
+      radial-gradient(circle at bottom left, #cbd5e1 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+
+  /* Dark Mode Overrides */
+  .dark body {
+    @apply bg-slate-950 text-slate-200;
+    background-image: radial-gradient(circle at top right, #1e293b 0%, transparent 40%),
+      radial-gradient(circle at bottom left, #0f172a 0%, transparent 40%);
+  }
+}
