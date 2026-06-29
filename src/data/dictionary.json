@@ -1,26 +1,23 @@
 [
     {
-        "id": "react",
-        "word": "React",
-        "definition": "A JavaScript library for building user interfaces.",
+        "id": "project",
+        "word": "Project",
+        "definition": "A project is a planned piece of work that is designed to achieve a particular aim.",
         "project": {
             "name": "My Cool Dashboard",
             "url": "https://github.com/myusername/dashboard"
         }
     },
     {
-        "id": "vite",
-        "word": "Vite",
-        "definition": "A lightning-fast frontend build tool.",
-        "project": null
-    },
-    {
         "id": "language",
         "word": "Language",
         "definition": "A system of communication used by a particular country or community.",
-        "project": {
-            "name": "Language Learning App",
-            "url": "https://github.com/myusername/language-learning-app"
-        }
+        "project": null
+    },
+    {
+        "id": "about_me",
+        "word": "About Me",
+        "definition": "Hello! I'm Certa Yustitia, a full-stack software engineer with a passion for building innovative and user-friendly applications. I specialize in [mention your tech stack, e.g., React, Node.js, Python] and am always eager to learn new technologies. I believe in the power of clean code and seamless user experiences. Let's create something amazing together!",
+        "project": null
     }
 ]
