@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import dictionary from '../data/dictionary.json';
 import { DictionaryWord } from '../type';
 import SearchBar from '../components/SearchBar';
 import AlphabetIndex from '../components/AlphabetIndex';
+import WordDetail from './WordDetail';
 
 export default function Home() {
     const words = dictionary as DictionaryWord[];
@@ -11,7 +11,8 @@ export default function Home() {
     // Our States
     const [query, setQuery] = useState('');
     const [randomWord, setRandomWord] = useState<DictionaryWord | null>(null);
-    const [selectedLetter, setSelectedLetter] = useState<string | null>(null); // <-- NEW STATE
+    const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
+    const [selectedWordId, setSelectedWordId] = useState<string | null>(null);
 
     useEffect(() => {
         if (words.length > 0) {
@@ -42,28 +43,32 @@ export default function Home() {
             </header>
 
             {/* When typing in Search, we clear the selected letter so they don't clash */}
-            <SearchBar words={words} query={query} setQuery={(q) => { setQuery(q); setSelectedLetter(null); }} />
+            <SearchBar
+                words={words}
+                query={query}
+                setQuery={(q) => { setQuery(q); setSelectedLetter(null); }}
+                onSelectWord={(id) => setSelectedWordId(id)}
+            />
 
-            {!query && (
+            {selectedWordId ? (
+                <WordDetail wordId={selectedWordId} onBack={() => setSelectedWordId(null)} />
+            ) : !query && (
                 <>
-                    <div className="flex justify-center mt-2 mb-8">
-                        <div className="flex items-center gap-3 px-6 py-2 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-slate-800 dark:text-slate-300 text-sm transition-colors">
-                            {randomWord && (
-                                <Link to={`/kata/${randomWord.id}`} className="hover:text-blue-500 dark:hover:text-white transition-colors">
-                                    Kata hari ini: <strong>{randomWord.word}</strong>
-                                </Link>
-                            )}
-                            <button
-                                onClick={pickRandomWord}
-                                className="hover:text-blue-500 dark:hover:text-blue-400 transition-colors p-1 rounded-full hover:bg-black/10 dark:hover:bg-white/10"
-                                title="Pick another random word"
-                            >
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                                    <path d="M3 3v5h5" />
-                                </svg>
-                            </button>
-                        </div>
+
+                    <div className="flex flex-wrap justify-center mt-2 mb-8 gap-3">
+                        {[
+                            { path: 'about', label: 'About Me' },
+                            { path: 'tech_stack', label: 'Tech Stack' },
+                            { path: 'language', label: 'Language' },
+                            { path: 'learning', label: 'Learning' },
+                            { path: 'projects', label: 'Projects' },
+                        ].map((item) => (
+                            <div key={item.path} className="flex items-center px-6 py-2 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 text-slate-800 dark:text-slate-300 text-sm transition-colors">
+                                <button onClick={() => setSelectedWordId(item.path)} className="hover:text-blue-500 dark:hover:text-white transition-colors">
+                                    <strong>{item.label}</strong>
+                                </button>
+                            </div>
+                        ))}
                     </div>
 
                     {/* Pass the state to the index */}
@@ -83,10 +88,10 @@ export default function Home() {
                                 Kata dengan awalan "{selectedLetter}":
                             </h3>
                             {wordsForSelectedLetter.map((item) => (
-                                <Link
+                                <button
                                     key={item.id}
-                                    to={`/kata/${item.id}`}
-                                    className="flex justify-between items-center p-6 rounded-xl border border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-md hover:bg-white/80 dark:hover:bg-white/10 hover:border-black/20 dark:hover:border-white/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/10 dark:hover:shadow-black/50 transition-all duration-300 group"
+                                    onClick={() => setSelectedWordId(item.id)}
+                                    className="flex justify-between items-center text-left w-full p-6 rounded-xl border border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-md hover:bg-white/80 dark:hover:bg-white/10 hover:border-black/20 dark:hover:border-white/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/10 dark:hover:shadow-black/50 transition-all duration-300 group"
                                 >
                                     <strong className="font-serif text-2xl text-black dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                                         {item.word}
@@ -96,7 +101,7 @@ export default function Home() {
                                             ★ Has Project
                                         </span>
                                     )}
-                                </Link>
+                                </button>
                             ))}
                         </div>
                     )}

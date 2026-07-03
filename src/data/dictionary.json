@@ -1,23 +1,32 @@
 [
     {
-        "id": "project",
-        "word": "Project",
-        "definition": "A project is a planned piece of work that is designed to achieve a particular aim.",
-        "project": {
-            "name": "My Cool Dashboard",
-            "url": "https://github.com/myusername/dashboard"
-        }
+        "id": "about",
+        "word": "About Me",
+        "definition": "Hi! I'm Certa Yustitia — a frontend developer who speaks four languages, plays piano and guitar, and thinks the best interfaces are the ones that feel effortless. Currently building this.",
+        "project": null
+    },
+    {
+        "id": "tech_stack",
+        "word": "Tech Stack",
+        "definition": "Frontend-focused, always learning. React, TypeScript, Tailwind, Vue, Bootstrap, Next.js — and counting.",
+        "project": null
     },
     {
         "id": "language",
         "word": "Language",
-        "definition": "A system of communication used by a particular country or community.",
+        "definition": "I speak four human languages and write in three programming ones. Still adding more.",
         "project": null
     },
     {
-        "id": "about_me",
-        "word": "About Me",
-        "definition": "Hello! I'm Certa Yustitia, a full-stack software engineer with a passion for building innovative and user-friendly applications. I specialize in [mention your tech stack, e.g., React, Node.js, Python] and am always eager to learn new technologies. I believe in the power of clean code and seamless user experiences. Let's create something amazing together!",
+        "id": "learning",
+        "word": "Learning",
+        "definition": "Piano, guitar, and Mandarin Chinese. Because curiosity shouldn't stop at code.",
+        "project": null
+    },
+    {
+        "id": "projects",
+        "word": "Projects",
+        "definition": "Things I've built. This dictionary is the first. More are on the way.",
         "project": null
     }
 ]

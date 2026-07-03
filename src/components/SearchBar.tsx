@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
 import Fuse from 'fuse.js';
 import { DictionaryWord } from '../type';
 
@@ -7,9 +6,10 @@ type SearchBarProps = {
     words: DictionaryWord[];
     query: string;
     setQuery: (val: string) => void;
+    onSelectWord: (id: string) => void;
 };
 
-export default function SearchBar({ words, query, setQuery }: SearchBarProps) {
+export default function SearchBar({ words, query, setQuery, onSelectWord }: SearchBarProps) {
     const fuse = useMemo(() => new Fuse(words, {
         keys: [
             { name: 'word', weight: 3 },
@@ -40,10 +40,10 @@ export default function SearchBar({ words, query, setQuery }: SearchBarProps) {
                     {results.length === 0 && <p className="text-slate-700 dark:text-slate-400 text-center">No words found for "{query}".</p>}
 
                     {results.map((item) => (
-                        <Link
+                        <button
                             key={item.id}
-                            to={`/kata/${item.id}`}
-                            className="flex justify-between items-center p-6 rounded-xl border border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-md hover:bg-white/80 dark:hover:bg-white/10 hover:border-black/20 dark:hover:border-white/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/10 dark:hover:shadow-black/50 transition-all duration-300 group"
+                            onClick={() => onSelectWord(item.id)}
+                            className="flex justify-between items-center text-left w-full p-6 rounded-xl border border-black/10 dark:border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-md hover:bg-white/80 dark:hover:bg-white/10 hover:border-black/20 dark:hover:border-white/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/10 dark:hover:shadow-black/50 transition-all duration-300 group"
                         >
                             <strong className="font-serif text-2xl text-black dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                                 {item.word}
@@ -53,7 +53,7 @@ export default function SearchBar({ words, query, setQuery }: SearchBarProps) {
                                     ★ Has Project
                                 </span>
                             )}
-                        </Link>
+                        </button>
                     ))}
                 </div>
             )}
